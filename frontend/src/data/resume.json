@@ -1,0 +1,146 @@
+{
+  "experience": [
+    {
+      "id": 1,
+      "company": "Booz Allen Hamilton",
+      "role": "Senior Software Engineer",
+      "period": "Dec 2025 — Present",
+      "location": "Hybrid",
+      "bullets": [
+        "Lead engineer on 3DX platform deployment, standing up the application on Linux as the foundation for Rancher-based containerization",
+        "Refactored the 3DX install codebase to clean architecture and Google style conventions; added comprehensive markdown documentation, reducing onboarding ramp-up for incoming engineers",
+        "Authored a technical proposal adopted by the project team to improve install reliability",
+        "Supporting buildout of the project's airgap environment using Terraform, Kubernetes, AWS, and Rancher"
+      ]
+    },
+    {
+      "id": 2,
+      "company": "ASG",
+      "role": "Senior Software Engineer",
+      "period": "Nov 2021 — Sep 2025",
+      "location": "New Jersey · Remote",
+      "bullets": [
+        "Led a cross-functional engineering team of 5 (3 backend, 2 frontend, mix of mid and junior) across 3 enterprise projects, owning architecture, sprint planning, code review, and mentorship",
+        "Architected and shipped Tide, a fiber cable install management platform productized into a SaaS/PaaS offering for Verizon; generated ~$2M in annual recurring subscription revenue ($150–200K/month) and served as a competitive differentiator that secured larger downstream Verizon engagements",
+        "Designed Tide's data layer to manage 2–3M install location records across terabytes of storage, serving 300 internal users with 20–30K daily transactions",
+        "Designed and shipped ESS, an internal platform managing 600 employees and contractors across skill sets, roster, and contractor records",
+        "Reduced production query latency by 70% through targeted indexing strategy and read-replica database architecture",
+        "Cut build and deploy time from 2 hours (manual) to under 10 minutes by implementing Azure DevOps CI/CD pipelines, enabling daily deploy capability and doubling actual deploy cadence from biweekly to weekly",
+        "Reduced cloud infrastructure costs through service consolidation across Azure resources",
+        "Integrated OpenTelemetry and structured logging across distributed services, reducing incident resolution time",
+        "Designed authentication and authorization layer using OAuth2, JWT, and RBAC for the Verizon-facing platform"
+      ]
+    },
+    {
+      "id": 3,
+      "company": "Trenton Technology Inc.",
+      "role": "Software Engineer",
+      "period": "Sep 2019 — Nov 2021",
+      "location": "Utica–Rome Area",
+      "bullets": [
+        "Backend developer on a 9-person engineering team building internal manufacturing software in the .NET ecosystem (C#, VBScript, SQL Server)",
+        "Led modernization of a large legacy VBScript codebase, migrating it to C# to improve maintainability and bring the stack onto current technology",
+        "Contributed core C# development to UrSys, an internal inventory management platform tracking manufacturing materials and parts across the organization",
+        "Worked on a database-driven application that guided technicians through computer board installations and assembly workflows",
+        "Built a fuzzy-matching tool integrated into UrSys that compared incoming Bill of Materials (BOM) files against the parts database, automatically flagging likely typos and suggesting corrections — significantly reducing manual cleanup work for the documentation team",
+        "Conducted code reviews for two newer engineers and mentored one junior developer while supporting growth of a mid-level engineer on the team"
+      ]
+    },
+    {
+      "id": 4,
+      "company": "Geek Squad",
+      "role": "Technical Support",
+      "period": "Nov 2016 — Nov 2018",
+      "location": "In store",
+      "bullets": [
+        "Provided in-store technical support for customers across hardware, software, and networking issues, handling diagnostics, repairs, and end-user education",
+        "Performed Apple-certified iPhone repairs including screen replacements, battery replacements, and component-level work as part of Best Buy's Apple authorized service program",
+        "Built Python automation layered on top of Geek Squad's diagnostic toolkit, scripting the click-through and input steps so full diagnostic sweeps could run without manual intervention — reducing technician time per machine and improving consistency across repairs",
+        "Developed early scripting and automation skills (Python, PowerShell) that became foundational to my software engineering career"
+      ]
+    },
+    {
+      "id": 5,
+      "company": "Utica University",
+      "role": "Information Technology Specialist Intern",
+      "period": "Jan 2013 — Dec 2016",
+      "location": "",
+      "bullets": [
+        "Gained valuable hands-on experience in providing comprehensive IT support and contributing to the university's technology infrastructure.",
+        "Key Skills: IT Support | Troubleshooting | System Administration | User Assistance | IT Security | Hardware and Software Installation | Network Maintenance | Documentation",
+        "In this role, I actively support the university community, including faculty, staff, and students, by providing timely and efficient technical assistance. I troubleshoot and resolve hardware and software issues, ensuring smooth operations and minimal disruptions."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "institution": "Utica University",
+      "degree": "B.S. Computer Science",
+      "year": "December 2016"
+    }
+  ],
+  "certifications": [
+    {
+      "id": 1,
+      "name": "Microsoft Certified: Azure Fundamentals",
+      "issued": "Feb 2025",
+      "status": "Completed"
+    },
+    {
+      "id": 2,
+      "name": "AWS Certified Cloud Practitioner",
+      "issued": "Mar 2026",
+      "status": "Completed"
+    },
+    {
+      "id": 3,
+      "name": "CompTIA Security+",
+      "issued": "Jan 2026",
+      "status": "Completed"
+    },
+    {
+      "id": 4,
+      "name": "AWS Developer Associate",
+      "status": "Planned"
+    },
+    {
+      "id": 5,
+      "name": "AWS Solutions Architect Associate",
+      "status": "Planned"
+    },
+    {
+      "id": 6,
+      "name": "CKAD",
+      "status": "Planned"
+    }
+  ],
+  "summary": "I’m a senior software engineer with 8+ years of experience building backend systems. I work primarily with C#, .NET Core, SQL Server, and Azure, from designing REST APIs and databases to deploying cloud applications.",
+  "projects": [
+    {
+      "name": "HaulerBox",
+      "period": "Go · Hauler · Skopeo",
+      "description": "I built a Go web interface that packages Hauler and Skopeo in a container. Users can move images between registries and create portable Hauler bundles without running CLI commands."
+    },
+    {
+      "name": "TIDE",
+      "period": "ASG · Fiber installation management",
+      "description": "I designed and shipped a platform for Verizon that tracked 2–3 million fiber installation locations. It supported 300 internal users and processed 20,000–30,000 transactions a day."
+    },
+    {
+      "name": "ESS",
+      "period": "ASG · Workforce management",
+      "description": "I designed and delivered an internal platform that brought skills, rosters, and contractor records together for 600 employees and contractors."
+    },
+    {
+      "name": "Microsoft Dynamics GP integration",
+      "period": "Dec 2020 — Feb 2021",
+      "description": "I built web services that connected Microsoft Dynamics GP to internal systems and used XML serialization to exchange data with SQL Server."
+    },
+    {
+      "name": "Stock market simulator",
+      "period": "Sep 2015 — May 2016",
+      "description": "I built a stock market simulation app in Android Studio and wrote the backend logic to process market data."
+    }
+  ]
+}

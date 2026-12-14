@@ -1,0 +1,266 @@
+[
+  {
+    "id": 1,
+    "category": "Languages",
+    "name": "Java",
+    "level": 70
+  },
+  {
+    "id": 2,
+    "category": "Languages",
+    "name": "Python",
+    "level": 85
+  },
+  {
+    "id": 3,
+    "category": "Languages",
+    "name": "TypeScript",
+    "level": 75
+  },
+  {
+    "id": 4,
+    "category": "Languages",
+    "name": "C# / .NET",
+    "level": 90
+  },
+  {
+    "id": 5,
+    "category": "Backend",
+    "name": "Spring Boot",
+    "level": 80
+  },
+  {
+    "id": 6,
+    "category": "Backend",
+    "name": "FastAPI",
+    "level": 80
+  },
+  {
+    "id": 7,
+    "category": "Backend",
+    "name": "REST APIs",
+    "level": 92
+  },
+  {
+    "id": 8,
+    "category": "Frontend",
+    "name": "React",
+    "level": 78
+  },
+  {
+    "id": 9,
+    "category": "Cloud & DevOps",
+    "name": "AWS",
+    "level": 70
+  },
+  {
+    "id": 10,
+    "category": "Cloud & DevOps",
+    "name": "Kubernetes",
+    "level": 65
+  },
+  {
+    "id": 11,
+    "category": "Cloud & DevOps",
+    "name": "OpenTofu",
+    "level": 60
+  },
+  {
+    "id": 12,
+    "category": "Databases",
+    "name": "PostgreSQL",
+    "level": 85
+  },
+  {
+    "id": 13,
+    "category": "Databases",
+    "name": "Redis",
+    "level": 70
+  },
+  {
+    "id": 14,
+    "category": "Databases",
+    "name": "MSSQL",
+    "level": 80
+  },
+  {
+    "id": 15,
+    "category": "Azure",
+    "name": "Microsoft Azure"
+  },
+  {
+    "id": 16,
+    "category": "Azure",
+    "name": "Azure DevOps"
+  },
+  {
+    "id": 17,
+    "category": "Azure",
+    "name": "Azure Pipelines"
+  },
+  {
+    "id": 18,
+    "category": "Azure",
+    "name": "Cloud cost optimization"
+  },
+  {
+    "id": 19,
+    "category": "Development",
+    "name": "Go"
+  },
+  {
+    "id": 20,
+    "category": "Development",
+    "name": "JavaScript"
+  },
+  {
+    "id": 21,
+    "category": "Development",
+    "name": "SQL"
+  },
+  {
+    "id": 22,
+    "category": "Development",
+    "name": "PowerShell"
+  },
+  {
+    "id": 23,
+    "category": "Development",
+    "name": "VBScript"
+  },
+  {
+    "id": 24,
+    "category": "Development",
+    "name": ".NET Core"
+  },
+  {
+    "id": 25,
+    "category": "Development",
+    "name": "Microservices"
+  },
+  {
+    "id": 26,
+    "category": "Development",
+    "name": "Clean architecture"
+  },
+  {
+    "id": 27,
+    "category": "Development",
+    "name": "Git"
+  },
+  {
+    "id": 28,
+    "category": "Development",
+    "name": "Automated testing"
+  },
+  {
+    "id": 29,
+    "category": "Infrastructure",
+    "name": "Docker"
+  },
+  {
+    "id": 30,
+    "category": "Infrastructure",
+    "name": "Podman"
+  },
+  {
+    "id": 31,
+    "category": "Infrastructure",
+    "name": "Linux"
+  },
+  {
+    "id": 32,
+    "category": "Infrastructure",
+    "name": "Rancher"
+  },
+  {
+    "id": 33,
+    "category": "Infrastructure",
+    "name": "Terraform"
+  },
+  {
+    "id": 34,
+    "category": "Infrastructure",
+    "name": "GitHub Actions"
+  },
+  {
+    "id": 35,
+    "category": "Infrastructure",
+    "name": "CI/CD"
+  },
+  {
+    "id": 36,
+    "category": "Infrastructure",
+    "name": "Hauler"
+  },
+  {
+    "id": 37,
+    "category": "Infrastructure",
+    "name": "Skopeo"
+  },
+  {
+    "id": 38,
+    "category": "Data & observability",
+    "name": "Database design"
+  },
+  {
+    "id": 39,
+    "category": "Data & observability",
+    "name": "Query optimization"
+  },
+  {
+    "id": 40,
+    "category": "Data & observability",
+    "name": "Indexing"
+  },
+  {
+    "id": 41,
+    "category": "Data & observability",
+    "name": "Read replicas"
+  },
+  {
+    "id": 42,
+    "category": "Data & observability",
+    "name": "OpenTelemetry"
+  },
+  {
+    "id": 43,
+    "category": "Data & observability",
+    "name": "Structured logging"
+  },
+  {
+    "id": 44,
+    "category": "Application security",
+    "name": "OAuth 2.0"
+  },
+  {
+    "id": 45,
+    "category": "Application security",
+    "name": "JWT"
+  },
+  {
+    "id": 46,
+    "category": "Application security",
+    "name": "Role-based access control"
+  },
+  {
+    "id": 47,
+    "category": "Engineering leadership",
+    "name": "System design"
+  },
+  {
+    "id": 48,
+    "category": "Engineering leadership",
+    "name": "Code review"
+  },
+  {
+    "id": 49,
+    "category": "Engineering leadership",
+    "name": "Sprint planning"
+  },
+  {
+    "id": 50,
+    "category": "Engineering leadership",
+    "name": "Mentoring"
+  }
+]

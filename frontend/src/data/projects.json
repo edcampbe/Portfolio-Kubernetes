@@ -1,0 +1,78 @@
+[
+  {
+    "id": 4,
+    "name": "Kubernetes Portfolio",
+    "description": "I split my portfolio into five services to learn how Kubernetes routes traffic and how OpenTofu connects deployments to PostgreSQL and Redis.",
+    "stack": [
+      "React",
+      "Spring Boot",
+      "Node.js",
+      "Kubernetes",
+      "OpenTofu"
+    ],
+    "status": "Local demo",
+    "github": "https://github.com/edcampbe/Portfolio-Kubernetes"
+  },
+  {
+    "id": 5,
+    "name": "shinobi-mmo",
+    "description": "I’m designing an original multiplayer RPG where players customize techniques, join villages, and compete for territory. I’m working out the combat rules and balance before choosing an engine.",
+    "stack": [
+      "Game design",
+      "Combat systems",
+      "Balancing"
+    ],
+    "status": "In Progress",
+    "github": ""
+  },
+  {
+    "id": 6,
+    "name": "TL-Theorycrafting",
+    "description": "I built a command-line stat engine for Throne and Liberty. It evaluates gear against a set of rules so players can compare builds and see which stat targets they meet.",
+    "stack": [
+      "TypeScript",
+      "Node.js",
+      "CLI"
+    ],
+    "status": "In Progress",
+    "github": ""
+  },
+  {
+    "id": 1,
+    "name": "AI Stock Screener",
+    "description": "Fundamental + technical stock screener using P/E, RSI, moving averages, and volume trend analysis.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "React"
+    ],
+    "status": "In Progress",
+    "github": ""
+  },
+  {
+    "id": 2,
+    "name": "Social Betting App",
+    "description": "1v1 and group bets with custom conditions, Venmo/Apple Pay integration, and shareable bet links.",
+    "stack": [
+      "React Native",
+      "Spring Boot",
+      "Kafka",
+      "PostgreSQL"
+    ],
+    "status": "In Progress",
+    "github": ""
+  },
+  {
+    "id": 3,
+    "name": "MMO Damage Calc API",
+    "description": "Multi-process Python API modeling game damage systems with Technique class hierarchy for Black Desert Online.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Multiprocessing"
+    ],
+    "status": "In Progress",
+    "github": ""
+  }
+]

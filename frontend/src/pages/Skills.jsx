@@ -1,59 +1,48 @@
-import { useState, useEffect } from "react";
-import { skillsApi } from "../services/api";
+import { useSkills } from "../services/usePortfolioData";
 
-const FALLBACK = [
-  { id: 1,  category: "Languages",      name: "Java",              level: 90 },
-  { id: 2,  category: "Languages",      name: "Python",            level: 85 },
-  { id: 3,  category: "Languages",      name: "TypeScript",        level: 75 },
-  { id: 4,  category: "Languages",      name: "C# / .NET",         level: 80 },
-  { id: 5,  category: "Backend",        name: "Spring Boot",       level: 90 },
-  { id: 6,  category: "Backend",        name: "FastAPI",           level: 80 },
-  { id: 7,  category: "Backend",        name: "REST APIs",         level: 92 },
-  { id: 8,  category: "Frontend",       name: "React",             level: 78 },
-  { id: 9,  category: "Cloud & DevOps", name: "AWS",               level: 70 },
-  { id: 10, category: "Cloud & DevOps", name: "Kubernetes",        level: 65 },
-  { id: 11, category: "Cloud & DevOps", name: "OpenTofu",          level: 60 },
-  { id: 12, category: "Databases",      name: "PostgreSQL",        level: 85 },
-  { id: 13, category: "Databases",      name: "Redis",             level: 70 },
-  { id: 14, category: "Databases",      name: "MSSQL",             level: 80 },
-];
 
 export default function Skills() {
-  const [skills, setSkills]     = useState(FALLBACK);
-  const [loading, setLoading]   = useState(true);
-  const [animated, setAnimated] = useState(false);
+  const skills = useSkills();
 
-  useEffect(() => {
-    skillsApi.list().then(setSkills).catch(() => setSkills(FALLBACK)).finally(() => setLoading(false));
-    const t = setTimeout(() => setAnimated(true), 100);
-    return () => clearTimeout(t);
-  }, []);
-
-  const categories = [...new Set(skills.map(s => s.category))];
+  const rated = skills.filter(skill => Number.isFinite(skill.level));
+  const categories = [...new Set(rated.map(skill => skill.category))];
+  const groups = skills.reduce((result, skill) => {
+    if (!Number.isFinite(skill.level)) (result[skill.category] ??= []).push(skill);
+    return result;
+  }, {});
 
   return (
     <section>
       <p className="section-label">// skills</p>
       <h2 className="section-title">Skills</h2>
-      {loading && <p className="loading">fetching skills...</p>}
+
       <div style={{ display: "flex", flexDirection: "column", gap: "2.5rem" }}>
         {categories.map(cat => (
           <div key={cat}>
             <p style={{ fontSize: "0.72rem", color: "var(--green)", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "1rem" }}>{cat}</p>
             <div className="grid-2">
-              {skills.filter(s => s.category === cat).map(s => (
+              {rated.filter(s => s.category === cat).map(s => (
                 <div key={s.id}>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.35rem" }}>
                     <span style={{ fontSize: "0.82rem" }}>{s.name}</span>
                     <span style={{ fontSize: "0.75rem", color: "var(--text-dim)" }}>{s.level}%</span>
                   </div>
                   <div className="skill-bar-track">
-                    <div className="skill-bar-fill" style={{ width: animated ? `${s.level}%` : "0%" }} />
+                    <div className="skill-bar-fill" style={{ width: `${s.level}%` }} />
                   </div>
                 </div>
               ))}
             </div>
           </div>
+        ))}
+      </div>
+      <h3 className="section-title" style={{ margin: "3rem 0 1.5rem", fontSize: "1.65rem" }}>Tools &amp; practices</h3>
+      <div className="grid-2">
+        {Object.entries(groups).map(([category, items]) => (
+          <article className="card" key={category}>
+            <h4 style={{ marginBottom: "0.85rem" }}>{category}</h4>
+            {items.map(item => <span className="tag" key={item.id}>{item.name}</span>)}
+          </article>
         ))}
       </div>
     </section>
