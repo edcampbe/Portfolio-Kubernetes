@@ -1,7 +1,7 @@
 import { useProjects } from "../services/usePortfolioData";
 
 
-const statusColor = { "Live": "var(--green)", "Local demo": "var(--green)", "In Progress": "var(--blue)", "Archived": "var(--text-dim)" };
+const statusColor = { "Planned": "var(--purple)", "Live": "var(--green)", "Local demo": "var(--green)", "In Progress": "var(--blue)", "Archived": "var(--text-dim)" };
 
 export default function Projects() {
   const projects = useProjects();
@@ -20,7 +20,12 @@ export default function Projects() {
             </div>
             <p style={{ fontSize: "0.82rem", color: "var(--text-dim)", lineHeight: 1.6 }}>{p.description}</p>
             <div style={{ marginTop: "auto" }}>{p.stack.map(t => <span className="tag" key={t}>{t}</span>)}</div>
-            {p.github && <a href={p.github} target="_blank" rel="noreferrer" style={{ fontSize: "0.75rem", color: "var(--green)", textDecoration: "none" }}>View repository ↗</a>}
+            {(p.github || p.swagger) && (
+              <div style={{ display: "flex", gap: "0.75rem 1.25rem", flexWrap: "wrap", fontSize: "0.8rem" }}>
+                {p.github && <a className="green" href={p.github} target="_blank" rel="noreferrer" aria-label={p.name + " repository"}>View repository ↗</a>}
+                {p.swagger && <a className="green" href={p.swagger} target="_blank" rel="noreferrer">Open Swagger UI ↗</a>}
+              </div>
+            )}
           </div>
         ))}
       </div>

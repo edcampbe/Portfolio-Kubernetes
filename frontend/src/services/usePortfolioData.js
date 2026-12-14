@@ -19,7 +19,9 @@ function merge(defaults, rows, identity = item => item.name, combine = (base, ro
 }
 
 function mergeProjects(rows) {
-  return merge(projects, rows).map(item => ({
+  return merge(projects, rows, undefined, (base, row) => ({
+    ...base, ...row, github: row.github || base.github,
+  })).map(item => ({
     ...item, stack: Array.isArray(item.stack) ? item.stack : [],
   }));
 }

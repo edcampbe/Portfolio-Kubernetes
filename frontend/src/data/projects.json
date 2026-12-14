@@ -73,6 +73,17 @@
       "Multiprocessing"
     ],
     "status": "In Progress",
-    "github": ""
+    "github": "https://github.com/edcampbe/mmo-damage-api",
+    "swagger": "https://edcampbe.github.io/mmo-damage-api/swagger/"
+  },
+  {
+    "id": 7,
+    "name": "mmo-damage-ui",
+    "description": "A planned React frontend for the MMO damage calculator. It will let players enter character stats and view damage estimates from mmo-damage-api.",
+    "stack": [
+      "React"
+    ],
+    "status": "Planned",
+    "github": "https://github.com/edcampbe/mmo-damage-ui"
   }
 ]
