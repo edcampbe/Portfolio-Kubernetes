@@ -12,21 +12,23 @@ concurrency:
   cancel-in-progress: true
 jobs:
   security:
-    uses: edcampbe/github-pipelines/.github/workflows/security.yml@d58605656bd6277cd35cd8da74728103501004b5
+    uses: edcampbe/github-pipelines/.github/workflows/security.yml@f61f3a538c56b6600721f46fb78de9dbdd15de75
     with:
       resolve-maven: true
+      npm-directory: backend/auth-service
   node-ci:
-    uses: edcampbe/github-pipelines/.github/workflows/node-ci.yml@d58605656bd6277cd35cd8da74728103501004b5
+    uses: edcampbe/github-pipelines/.github/workflows/node-ci.yml@f61f3a538c56b6600721f46fb78de9dbdd15de75
     with:
       directory: frontend
   infrastructure:
-    uses: edcampbe/github-pipelines/.github/workflows/infrastructure.yml@d58605656bd6277cd35cd8da74728103501004b5
+    uses: edcampbe/github-pipelines/.github/workflows/infrastructure.yml@f61f3a538c56b6600721f46fb78de9dbdd15de75
   java-ci:
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         service: [contact, projects, resume, skills]
-    uses: edcampbe/github-pipelines/.github/workflows/java-ci.yml@d58605656bd6277cd35cd8da74728103501004b5
+    uses: edcampbe/github-pipelines/.github/workflows/java-ci.yml@f61f3a538c56b6600721f46fb78de9dbdd15de75
     with:
       directory: backend/${{ matrix.service }}-service
   codeql-java-kotlin:
@@ -34,7 +36,7 @@ jobs:
       contents: read
       actions: read
       security-events: write
-    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@d58605656bd6277cd35cd8da74728103501004b5
+    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@f61f3a538c56b6600721f46fb78de9dbdd15de75
     with:
       language: java-kotlin
   codeql-javascript-typescript:
@@ -42,17 +44,18 @@ jobs:
       contents: read
       actions: read
       security-events: write
-    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@d58605656bd6277cd35cd8da74728103501004b5
+    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@f61f3a538c56b6600721f46fb78de9dbdd15de75
     with:
       language: javascript-typescript
   containers:
     if: github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         directory: [frontend, backend/auth-service, backend/contact-service, backend/projects-service, backend/resume-service, backend/skills-service]
-    uses: edcampbe/github-pipelines/.github/workflows/docker-build.yml@d58605656bd6277cd35cd8da74728103501004b5
+    uses: edcampbe/github-pipelines/.github/workflows/docker-build.yml@f61f3a538c56b6600721f46fb78de9dbdd15de75
     with:
       directory: ${{ matrix.directory }}
   dependency-review:
-    uses: edcampbe/github-pipelines/.github/workflows/dependency-review.yml@d58605656bd6277cd35cd8da74728103501004b5
+    uses: edcampbe/github-pipelines/.github/workflows/dependency-review.yml@f61f3a538c56b6600721f46fb78de9dbdd15de75
