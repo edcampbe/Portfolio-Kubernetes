@@ -1,0 +1,47 @@
+name: Shared CI
+on:
+  push:
+    branches: [master, ci/shared-checks]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shared-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  security:
+    uses: edcampbe/github-pipelines/.github/workflows/security.yml@f04d5b29732b8c5acb198a2d456db0363a1c09a8
+  node-ci:
+    uses: edcampbe/github-pipelines/.github/workflows/node-ci.yml@f04d5b29732b8c5acb198a2d456db0363a1c09a8
+    with:
+      directory: frontend
+  infrastructure:
+    uses: edcampbe/github-pipelines/.github/workflows/infrastructure.yml@f04d5b29732b8c5acb198a2d456db0363a1c09a8
+  java-ci:
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [contact, projects, resume, skills]
+    uses: edcampbe/github-pipelines/.github/workflows/java-ci.yml@f04d5b29732b8c5acb198a2d456db0363a1c09a8
+    with:
+      directory: backend/${{ matrix.service }}-service
+  codeql-java-kotlin:
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@f04d5b29732b8c5acb198a2d456db0363a1c09a8
+    with:
+      language: java-kotlin
+  codeql-javascript-typescript:
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@f04d5b29732b8c5acb198a2d456db0363a1c09a8
+    with:
+      language: javascript-typescript
+  dependency-review:
+    uses: edcampbe/github-pipelines/.github/workflows/dependency-review.yml@f04d5b29732b8c5acb198a2d456db0363a1c09a8
