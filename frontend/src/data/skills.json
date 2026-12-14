@@ -51,7 +51,8 @@
     "id": 9,
     "category": "Cloud & DevOps",
     "name": "AWS",
-    "level": 70
+    "level": 70,
+    "toolCategory": "Cloud"
   },
   {
     "id": 10,
@@ -85,38 +86,48 @@
   },
   {
     "id": 15,
-    "category": "Azure",
-    "name": "Microsoft Azure"
+    "category": "Cloud",
+    "name": "Microsoft Azure",
+    "ratingCategory": "Cloud & DevOps",
+    "level": 85
   },
   {
     "id": 16,
-    "category": "Azure",
-    "name": "Azure DevOps"
+    "category": "Cloud",
+    "name": "Azure DevOps",
+    "ratingCategory": "Cloud & DevOps",
+    "level": 85
   },
   {
     "id": 17,
-    "category": "Azure",
+    "category": "Cloud",
     "name": "Azure Pipelines"
   },
   {
     "id": 18,
-    "category": "Azure",
+    "category": "Cloud",
     "name": "Cloud cost optimization"
   },
   {
     "id": 19,
     "category": "Development",
-    "name": "Go"
+    "name": "Go",
+    "ratingCategory": "Languages",
+    "level": 65
   },
   {
     "id": 20,
     "category": "Development",
-    "name": "JavaScript"
+    "name": "JavaScript",
+    "ratingCategory": "Languages",
+    "level": 75
   },
   {
     "id": 21,
     "category": "Development",
-    "name": "SQL"
+    "name": "SQL",
+    "ratingCategory": "Languages",
+    "level": 85
   },
   {
     "id": 22,
@@ -131,12 +142,16 @@
   {
     "id": 24,
     "category": "Development",
-    "name": ".NET Core"
+    "name": ".NET Core",
+    "ratingCategory": "Backend",
+    "level": 90
   },
   {
     "id": 25,
     "category": "Development",
-    "name": "Microservices"
+    "name": "Microservices",
+    "ratingCategory": "Backend",
+    "level": 80
   },
   {
     "id": 26,
@@ -156,7 +171,9 @@
   {
     "id": 29,
     "category": "Infrastructure",
-    "name": "Docker"
+    "name": "Docker",
+    "ratingCategory": "Cloud & DevOps",
+    "level": 80
   },
   {
     "id": 30,
@@ -176,7 +193,9 @@
   {
     "id": 33,
     "category": "Infrastructure",
-    "name": "Terraform"
+    "name": "Terraform",
+    "ratingCategory": "Cloud & DevOps",
+    "level": 65
   },
   {
     "id": 34,
@@ -186,7 +205,9 @@
   {
     "id": 35,
     "category": "Infrastructure",
-    "name": "CI/CD"
+    "name": "CI/CD",
+    "ratingCategory": "Cloud & DevOps",
+    "level": 85
   },
   {
     "id": 36,
@@ -201,12 +222,16 @@
   {
     "id": 38,
     "category": "Data & observability",
-    "name": "Database design"
+    "name": "Database design",
+    "ratingCategory": "Databases",
+    "level": 85
   },
   {
     "id": 39,
     "category": "Data & observability",
-    "name": "Query optimization"
+    "name": "Query optimization",
+    "ratingCategory": "Databases",
+    "level": 85
   },
   {
     "id": 40,
@@ -262,5 +287,15 @@
     "id": 50,
     "category": "Engineering leadership",
     "name": "Mentoring"
+  },
+  {
+    "id": 51,
+    "category": "Cloud",
+    "name": "Amazon S3"
+  },
+  {
+    "id": 52,
+    "category": "Cloud",
+    "name": "AWS SDK for Go"
   }
 ]
