@@ -4,6 +4,8 @@ I built this portfolio to learn how to deploy and operate a multi-service applic
 
 ## Interactive Kubernetes explorer
 
+[Explore the live cluster map](https://edcampbe.github.io/Portfolio-Kubernetes/) · [Play the provisioning sequence](https://edcampbe.github.io/Portfolio-Kubernetes/#provision)
+
 Open [architecture/index.html](architecture/index.html) in a browser from a local checkout. The [architecture folder](architecture/) is a standalone static site. It needs no build, server, or running cluster.
 
 Start on the cluster map to inspect the six workloads, routing, Secrets, liveness checks, Helm databases and monitoring. Select UML sequences to explore provisioning, service discovery, container recovery and application requests.
