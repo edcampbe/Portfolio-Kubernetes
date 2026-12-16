@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Request explorer · Portfolio Kubernetes</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="flows.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <svg
+          width="33"
+          height="36"
+          viewBox="0 0 36 36"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path
+            d="M18 2 34 11 18 20 2 11Z M2 18 18 27 34 18 M2 25 18 34 34 25"
+          /></svg
+        ><strong>Portfolio <span>/</span> Kubernetes</strong
+        ><a href="https://github.com/edcampbe/Portfolio-Kubernetes"
+          >Repository ↗</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <small>// ARCHITECTURE</small>
+          <h1>Request explorer<span>.</span></h1>
+        </div>
+        <p>
+          Trace a request through the cluster. Select an arrow to inspect the
+          code behind each step.
+        </p>
+      </div>
+      <div class="layout">
+        <nav aria-label="Request flows" id="menu"></nav>
+        <section>
+          <div class="bar">
+            <div>
+              <small>UML SEQUENCE</small>
+              <h2 id="title"></h2>
+            </div>
+            <div class="controls">
+              <button id="back" aria-label="Previous step">←</button
+              ><button id="play">▶ Play</button
+              ><button id="next" aria-label="Next step">→</button>
+            </div>
+          </div>
+          <div class="scroll" tabindex="0" aria-label="Sequence diagram">
+            <svg
+              id="diagram"
+              role="group"
+              xmlns="http://www.w3.org/2000/svg"
+            ></svg>
+          </div>
+          <div class="key">
+            <span>⟶ &nbsp;Call</span><span>⤏ &nbsp;Return</span
+            ><span id="count"></span>
+          </div>
+          <div class="info" aria-live="polite">
+            <div>
+              <h3 id="message"></h3>
+              <p id="detail"></p>
+            </div>
+            <a id="source">View source ↗</a>
+          </div>
+        </section>
+      </div>
+      <footer>
+        Modeled from source · No live requests
+        <span>Use ← → to step through a flow</span>
+      </footer>
+    </main>
+  </body>
+</html>

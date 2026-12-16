@@ -2,6 +2,14 @@
 
 I built this portfolio to learn how to deploy and operate a multi-service application on a local Kubernetes cluster. A request for the projects page exercises routing, service discovery and persistence.
 
+## Interactive request explorer
+
+Open [architecture/index.html](architecture/index.html) in a browser from a local checkout. The [architecture folder](architecture/) is a standalone static site. It needs no build, server, or running cluster.
+
+Choose a flow, press Play, or use the left and right arrow keys. Select any message to inspect its source. On small screens, swipe across the diagram to see other participants. To bookmark a flow, use its URL fragment, such as `#projects` or `#login`.
+
+The sequences model the source code. They include a simulated API outage and the login path mismatch between Traefik and Express. Update [flows.js](architecture/flows.js) when routes or service behavior change.
+
 ## Architecture
 
 ```mermaid
