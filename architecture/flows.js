@@ -92,7 +92,12 @@ function service(id, title, query, action, result, finish, mode = "read") {
           id +
           " and forwards the remaining path to " +
           id +
-          "-service on port 80. The service targets port 8080.",
+          "-service on port 80. The service targets port 8080." +
+          (id === "resume"
+            ? ""
+            : " The Pod expects /" +
+              id +
+              ". The remaining steps assume the prefix is restored."),
         ingress,
       ],
       [2, 3, query, action, java],

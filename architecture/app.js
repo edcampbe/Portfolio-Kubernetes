@@ -1,6 +1,3 @@
-const $ = (id) => document.getElementById(id);
-const colors = ["#00ff9d", "#4fc3f7", "#bb86fc", "#ffbf70"];
-const repo = "https://github.com/edcampbe/Portfolio-Kubernetes/blob/master/";
 let current, index, timer;
 let group;
 for (const [i, f] of flows.entries()) {
@@ -20,7 +17,27 @@ for (const [i, f] of flows.entries()) {
 }
 function select() {
   pause();
-  current = flows.find((f) => "#" + f.id === location.hash) || flows[1];
+  current = flows.find((f) => "#" + f.id === location.hash);
+  $("cluster").hidden = !!current;
+  $("sequences").hidden = !current;
+  $("topology").setAttribute("aria-current", String(!current));
+  $("traces").setAttribute("aria-current", String(!!current));
+  if (!current) {
+    const key = location.hash.slice(9);
+    inspectNode(Object.hasOwn(resources, key) ? key : "overview");
+    if (innerWidth <= 990 && key && location.hash.startsWith("#cluster-"))
+      document.getElementById("inspect").scrollIntoView({ block: "nearest" });
+    return;
+  }
+  $("title").previousElementSibling.textContent = [
+    "projects",
+    "skills",
+    "create-projects",
+    "create-contact",
+    "inbox-contact",
+  ].includes(current.id)
+    ? "INTENDED FLOW · PATH MISMATCH"
+    : "UML SEQUENCE";
   $("title").textContent = current.title;
   $("menu")
     .querySelectorAll("button")
@@ -125,7 +142,7 @@ $("next").onclick = () => {
   show(index + 1);
 };
 window.addEventListener("keydown", (e) => {
-  if (e.altKey || e.metaKey || e.ctrlKey) return;
+  if (!current || e.altKey || e.metaKey || e.ctrlKey) return;
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
     e.preventDefault();
     $(e.key === "ArrowLeft" ? "back" : "next").click();

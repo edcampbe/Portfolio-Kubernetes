@@ -2,13 +2,15 @@
 
 I built this portfolio to learn how to deploy and operate a multi-service application on a local Kubernetes cluster. A request for the projects page exercises routing, service discovery and persistence.
 
-## Interactive request explorer
+## Interactive Kubernetes explorer
 
 Open [architecture/index.html](architecture/index.html) in a browser from a local checkout. The [architecture folder](architecture/) is a standalone static site. It needs no build, server, or running cluster.
 
+Start on the cluster map to inspect the six workloads, routing, Secrets, liveness checks, Helm databases and monitoring. Select UML sequences to explore provisioning, service discovery, container recovery and application requests.
+
 Choose a flow, press Play, or use the left and right arrow keys. Select any message to inspect its source. On small screens, swipe across the diagram to see other participants. To bookmark a flow, use its URL fragment, such as `#projects` or `#login`.
 
-The sequences model the source code. They include a simulated API outage and the login path mismatch between Traefik and Express. Update [flows.js](architecture/flows.js) when routes or service behavior change.
+The sequences model the source code. They include a simulated API outage and path mismatches for Auth, Projects, Skills and Contact. Successful traces for affected Spring routes assume aligned path prefixes. Update [cluster.js](architecture/cluster.js) for infrastructure changes. Update [flows.js](architecture/flows.js) when routes or service behavior change.
 
 ## Architecture
 
@@ -55,6 +57,8 @@ tofu apply
 kubectl --context rancher-desktop -n portfolio get pods,services
 kubectl --context rancher-desktop -n monitoring get pods
 ```
+
+The database module only supplies DNS names. PostgreSQL and Redis require separate Helm releases in the portfolio namespace with matching credentials.
 
 Open the local Traefik HTTP endpoint and check the projects request in the browser network panel. If localhost port 80 is unavailable, check Rancher Desktop port forwarding and the Traefik service.
 

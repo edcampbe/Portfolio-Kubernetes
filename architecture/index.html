@@ -3,10 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Request explorer · Portfolio Kubernetes</title>
+    <title>Kubernetes explorer · Portfolio Kubernetes</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="flows.js"></script>
+    <script defer src="cluster.js"></script>
     <script defer src="app.js"></script>
+    <link rel="stylesheet" href="cluster.css" />
   </head>
   <body>
     <header>
@@ -33,14 +35,22 @@
       <div class="intro">
         <div>
           <small>// ARCHITECTURE</small>
-          <h1>Request explorer<span>.</span></h1>
+          <h1>Kubernetes explorer<span>.</span></h1>
         </div>
         <p>
-          Trace a request through the cluster. Select an arrow to inspect the
-          code behind each step.
+          Explore the local cluster. Select a resource to inspect its
+          configuration, or play a sequence to follow the flow.
         </p>
       </div>
-      <div class="layout">
+      <div class="switch">
+        <a href="#cluster" id="topology">Cluster map</a
+        ><a href="#provision" id="traces">UML sequences</a>
+      </div>
+      <div id="cluster">
+        <div id="map"></div>
+        <aside><div id="inspect" aria-live="polite"></div></aside>
+      </div>
+      <div id="sequences" class="layout" hidden>
         <nav aria-label="Request flows" id="menu"></nav>
         <section>
           <div class="bar">
@@ -76,7 +86,7 @@
       </div>
       <footer>
         Modeled from source · No live requests
-        <span>Use ← → to step through a flow</span>
+        <span>Rancher Desktop · OpenTofu · Helm</span>
       </footer>
     </main>
   </body>
