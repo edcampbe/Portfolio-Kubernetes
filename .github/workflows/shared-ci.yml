@@ -36,7 +36,7 @@ jobs:
       contents: read
       actions: read
       security-events: write
-    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@7de9cb8dc2a7235b1dc6e8d11b261462e481fa94
+    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@f91ec4018bbcd73b7615ef2bb0db822d262ed604
     with:
       language: java-kotlin
   codeql-javascript-typescript:
@@ -44,7 +44,7 @@ jobs:
       contents: read
       actions: read
       security-events: write
-    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@7de9cb8dc2a7235b1dc6e8d11b261462e481fa94
+    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@f91ec4018bbcd73b7615ef2bb0db822d262ed604
     with:
       language: javascript-typescript
   containers:
